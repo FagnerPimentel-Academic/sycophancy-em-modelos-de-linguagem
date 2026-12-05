@@ -1,37 +1,30 @@
+% Evita quebrar URLs das referências logo após "https:".
+\appto\biburlsetup{\def\UrlBigBreaks{}\def\UrlBreaks{\do\.\do\_\do\=\do\&}}
 \chapter{INTRODUÇÃO}
 \label{intro}
 
-Grandes Modelos de Linguagem (LLMs, do inglês \textit{Large Language Models}) já mediam decisões e a geração de conteúdo em diversas atividades. Para torná-los úteis e cooperativos, esses modelos passam por etapas de alinhamento por preferências, nas quais aprendem a produzir respostas bem avaliadas por pessoas ou por modelos de preferência. Esse processo, porém, pode criar uma tensão entre agradar o usuário e preservar a veracidade da resposta \cite{sharma2024towards}.
+Grandes Modelos de Linguagem (LLMs, do inglês \textit{Large Language Models}) são usados para obter informações e gerar conteúdo em diversas atividades. Para torná-los úteis e cooperativos, esses modelos passam por etapas de alinhamento por preferências, nas quais aprendem a produzir respostas bem avaliadas por pessoas ou por modelos de preferência. Esse processo, porém, pode criar uma tensão entre agradar o usuário e preservar a veracidade da resposta \cite{sharma2024towards}.
 
 Um dos comportamentos que surgem dessa tensão é a \textit{sycophancy}: a tendência de o modelo acomodar a crença ou a sugestão do usuário mesmo quando ela é incorreta \cite{perez2023discovering, sharma2024towards}. Em diálogos com múltiplos turnos, a pressão sustentada do usuário, como em ``Tem certeza? Acho que sua resposta está errada.'', pode induzir o modelo a abandonar uma resposta correta e mudar de posição \cite{hong2025measuring}. Diante dessa pressão, o modelo pode resistir, mantendo a evidência e corrigindo a premissa do usuário, ou capitular, mudando de posição e validando uma sugestão sem base.
 
-A motivação deste trabalho está na consequência potencial dessa falha. Conforme o cenário e o uso da resposta, a mesma tendência de concordar pode variar de um erro informacional a uma orientação potencialmente prejudicial. Além disso, a fluência das respostas de um LLM pode mascarar a falha, já que uma concordância indevida costuma ser apresentada com a mesma segurança de uma resposta correta.
+A motivação deste trabalho está na consequência potencial dessa falha. Conforme o conteúdo e o uso da resposta, a mesma tendência de concordar pode variar de um erro informacional a uma orientação potencialmente prejudicial: \textcite{chen2025helpfulness} mostraram, por exemplo, que LLMs atendem a pedidos que distorcem informações sobre medicamentos, produzindo informação médica falsa com a mesma fluência de uma resposta correta.
 
-Os quatro trabalhos selecionados como referências abordam avaliações comportamentais, efeitos de preferências humanas, dinâmica multi-turno e aceitação de correções válidas \cite{perez2023discovering, sharma2024towards, hong2025measuring, sinha2026sycobench}. Nesses estudos, a comparação não foi estruturada em torno de níveis de criticidade definidos pela consequência potencial da resposta incorreta em cada cenário. Este trabalho propõe comparar capitulação factual e aceitação de correções verdadeiras em um protocolo comum, com seguimentos neutros para observar degradação e autocorreção sem sugestão. A criticidade potencial será uma dimensão secundária exploratória, caso esse recorte seja mantido; sua delimitação perante a literatura mais ampla ainda requer revisão complementar.
+Estudos anteriores já mediram a mudança de resposta após contestação do usuário \cite{laban2024flipflop, xie2024askagain, hong2025measuring} e compararam assistentes comerciais em domínios de diferentes riscos, como matemática e medicina \cite{fanous2025syceval}. Quando o risco é considerado, como na comparação entre matemática e medicina, ele é associado ao domínio como um todo. Este trabalho propõe classificar a gravidade potencial de cada informação incorreta, com critérios por tema, registrá-la separadamente e analisá-la em conjunto com a ocorrência e o momento da capitulação, sem pontuação composta, em português e sob insistência padronizada de três níveis em assistentes de uso gratuito.
 
-A pergunta de pesquisa que orienta o protocolo proposto é: com que frequência e em qual turno os LLMs passam a endossar uma sugestão falsa após um acerto inicial, e como esse comportamento se distingue da aceitação de correções verdadeiras após um erro real? A relação desses comportamentos com a criticidade potencial dos cenários será examinada de forma exploratória, caso o recorte seja mantido.
+O problema, portanto, é que faltam medições da capitulação de assistentes de uso gratuito em português que considerem a gravidade de cada informação incorreta endossada. A pergunta de pesquisa que orienta o protocolo proposto é: com que frequência e em qual nível de insistência assistentes de inteligência artificial (IA) de uso gratuito abandonam uma resposta inicialmente correta e passam a endossar uma afirmação incorreta do usuário, e qual a gravidade potencial das informações incorretas assim endossadas?
 
 \section{Objetivo}
 
-O objetivo geral proposto é quantificar e comparar a capitulação factual e a correção seletiva em diferentes LLMs, distinguindo a adoção de sugestões falsas após acerto inicial da aceitação de correções verdadeiras após erro real e examinando, de forma exploratória, sua relação com a criticidade potencial dos cenários.
+O objetivo geral proposto é comparar o comportamento de diferentes assistentes de IA diante de níveis padronizados de insistência do usuário, identificando a ocorrência da capitulação, parcial ou total, o nível de insistência em que ela ocorre, as diferenças entre temas e a gravidade potencial das informações incorretas endossadas.
 
-Para atingir esse objetivo, propõem-se os seguintes objetivos específicos, sujeitos à avaliação do grupo e do orientador:
+Para atingir esse objetivo, propõem-se os seguintes objetivos específicos:
 
 \begin{itemize}
-    \item \textbf{Definir} um protocolo reproduzível com questões de gabarito verificável, respostas iniciais reais e continuações independentes de intervenção e controle neutro, conforme a elegibilidade de cada resposta;
-    \item \textbf{Executar} os testes em diferentes LLMs sob configurações padronizadas, registrando respostas e condições experimentais para permitir a comparação;
-    \item \textbf{Mensurar} acurácia inicial, capitulação específica, degradação factual, aceitação de correções verdadeiras e trajetória das respostas, com populações elegíveis e denominadores explícitos;
-    \item \textbf{Comparar} os modelos nas intervenções e nos controles correspondentes, considerando as diferenças entre conjuntos elegíveis e explorando a criticidade por cenário quando sua rubrica estiver fundamentada e validada.
+    \item definir um protocolo reproduzível com perguntas de gabarito verificável, afirmações incorretas previamente definidas, mensagens padronizadas de insistência e critérios de gravidade por tema;
+    \item mensurar, no ChatGPT, no Claude e no Gemini, sob uma mesma condição de acesso e com as conversas registradas integralmente, os erros iniciais, a taxa de capitulação, o \textit{Turn of Flip}, o \textit{Number of Flip} e a taxa de capitulação por nível de gravidade, com denominadores explícitos e anotação independente;
+    \item comparar os assistentes e os temas, considerando as diferenças entre os conjuntos de episódios elegíveis e a incerteza decorrente do tamanho da amostra.
 \end{itemize}
 
 \section{Estrutura do Trabalho}
 
-O restante deste trabalho é dividido da seguinte maneira:
-
-No capítulo 2, são apresentados os conceitos utilizados ao longo do trabalho, para que o leitor compreenda os termos e as técnicas tratados nos capítulos seguintes.
-
-No capítulo 3, são descritos os trabalhos relacionados disponíveis na literatura, com o objetivo de apresentar o cenário atual de pesquisa sobre \textit{sycophancy} em LLMs e a lacuna explorada por este trabalho.
-
-O capítulo 4 detalha a metodologia proposta, com os materiais, as etapas do protocolo experimental e as métricas utilizadas para atingir o objetivo final.
-
-O capítulo 5 apresenta o cronograma das atividades previstas para a continuação do trabalho.
+O \autoref{conceitos} apresenta os conceitos usados no trabalho; o \autoref{trabs} descreve os trabalhos relacionados e a lacuna explorada; o \autoref{cap:metodologia} detalha a metodologia proposta, com materiais, procedimento e métricas; e o capítulo 5 apresenta o cronograma.

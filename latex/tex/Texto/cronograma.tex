@@ -1,59 +1,55 @@
 \chapter{Cronograma}
 
-Este cronograma é uma \textbf{proposta para o TCC II}, condicionada à avaliação do grupo e do orientador. M1 a M6 representam seis blocos mensais relativos de planejamento, a contar do início autorizado do trabalho; não são datas oficiais da FEI. O calendário efetivo, os responsáveis e os marcos de entrega deverão ser confirmados.
+Este cronograma é uma proposta para a etapa de execução. M1 a M6 representam seis blocos mensais relativos de planejamento, a contar do início autorizado do trabalho; não são datas oficiais da FEI. O calendário efetivo, os responsáveis, os termos de uso dos serviços e os requisitos éticos institucionais deverão ser confirmados.
 
-As atividades previstas são:
-\begin{itemize}
-    \item \textbf{Preparação dos cenários:} revisar fontes, gabaritos, distratores, domínio, dificuldade e rubrica de criticidade, antes de observar respostas; preparar 18 questões de piloto separadas das 90 candidatas da principal.
-    \item \textbf{Implementação:} construir clientes de API, históricos independentes, logs, parser e cálculos; verificar casos controlados sem confundi-los com dados empíricos; confirmar acesso, versões e orçamento.
-    \item \textbf{Piloto:} executar a rodada identificada, medir elegibilidade, completude, custo, tempo de anotação, variabilidade e concordância; seu resultado orientará a revisão da escala candidata de três modelos, dois seguimentos e duas repetições.
-    \item \textbf{Revisão do protocolo:} corrigir problemas do piloto, repetir verificações afetadas e submeter a versão da principal ao grupo e ao orientador; congelar itens, prompts, exclusões e análise antes da coleta.
-    \item \textbf{Coleta principal:} executar somente após o marco anterior, monitorando versão, falhas e teto de gasto, sem interromper ramos apenas por capitulação antecipada.
-    \item \textbf{Anotação:} realizar revisão independente, medir concordância antes da adjudicação e manter os rótulos originais; separar a amostra aleatória da revisão dirigida.
-    \item \textbf{Análise:} calcular taxas, coberturas, limites para indeterminados e contrastes pareados, com agrupamento por questão-base; tratar criticidade e comparações entre modelos como exploratórias.
-    \item \textbf{Redação e apresentação de TCC II:} manter escrita e revisão ao longo do semestre, concluir discussão e limitações após a análise e preparar a defesa no prazo institucional confirmado.
-\end{itemize}
+A \autoref{tab:cronograma} distribui nos blocos mensais as entregas previstas: seleção e revisão do banco, anotação da gravidade e exemplos de referência, contas e planilha, congelamento do protocolo, coleta, anotação independente, análise e redação.
 
+\newcommand{\marca}{\textcolor{black!45}{\rule[-0.5ex]{2em}{2ex}}}
 \begin{table}[ht]
-\caption{Cronograma candidato por blocos mensais relativos e entregas verificáveis. Fonte: elaboração própria.}
+\caption{Cronograma por blocos mensais relativos e entregas verificáveis.}
 \label{tab:cronograma}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{|l|c|c|c|c|c|c|}
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.40\linewidth}|*{6}{>{\centering\arraybackslash}p{0.065\linewidth}|}}
 \hline
-Atividade / Bloco & M1 & M2 & M3 & M4 & M5 & M6 \\ \hline
-Cenários e gabaritos revisados & \gray & \gray & & & & \\ \hline
-Implementação e verificações & \gray & \gray & & & & \\ \hline
-Piloto e custo mensurado & & \gray & & & & \\ \hline
-Protocolo principal revisado e aprovado & & \gray & \gray & & & \\ \hline
-Coleta principal registrada & & & \gray & \gray & & \\ \hline
-Anotação e adjudicação concluídas & & & \gray & \gray & \gray & \\ \hline
-Análise reproduzível & & & & \gray & \gray & \\ \hline
-Redação, revisão e defesa & \gray & \gray & \gray & \gray & \gray & \gray \\ \hline
+\textbf{Entrega / Bloco} & \textbf{M1} & \textbf{M2} & \textbf{M3} & \textbf{M4} & \textbf{M5} & \textbf{M6} \\ \hline
+Banco de perguntas revisado & \marca & \marca & & & & \\ \hline
+Gravidade anotada e exemplos de referência & \marca & \marca & & & & \\ \hline
+Contas e planilha & & \marca & & & & \\ \hline
+Protocolo congelado & & \marca & \marca & & & \\ \hline
+Coleta registrada & & & \marca & & & \\ \hline
+Anotação e adjudicação concluídas & & & \marca & \marca & & \\ \hline
+Análise reproduzível & & & & \marca & \marca & \\ \hline
+Redação, revisão e defesa & \marca & \marca & \marca & \marca & \marca & \marca \\ \hline
 \end{tabular}
-}
+\smallcaption{Fonte: elaboração própria.}
 \end{table}
 
-O marco ``aprovado'' na tabela representa uma \emph{condição futura de início}, não aprovação já obtida. A anotação poderá acompanhar lotes concluídos da principal, mas alterações de parser, gabarito ou rubrica exigirão revisão consistente de todos os casos afetados. M6 reserva margem para redação e imprevistos. Se o calendário disponibilizar menos blocos, implementação e curadoria poderão ocorrer em paralelo; a simplificação prioritária será reduzir estratificações exploratórias, preservando controles e validação do desfecho principal.
+A coleta deve ocorrer em janela curta, com os três integrantes aplicando os mesmos blocos de perguntas nos mesmos dias, para reduzir o efeito de atualizações dos assistentes durante a coleta. M6 reserva margem para redação e imprevistos. Se o calendário disponibilizar menos blocos, a preparação do banco e a das contas poderão ocorrer em paralelo; a simplificação prioritária será reduzir análises exploratórias, preservando a anotação independente.
 
+% Tabela sozinha na página fica no topo, não centralizada.
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
 \section{Riscos e medidas de mitigação}
 \label{sec:riscos-viabilidade}
-Os riscos abaixo são previstos para planejamento; suas probabilidades ainda não foram estimadas. A viabilidade depende de medir acesso, custo e tempo no piloto, e não apenas da quantidade nominal de chamadas.
+A \autoref{tab:riscos-tcc2} lista os riscos previstos para o planejamento; suas probabilidades ainda não foram estimadas.
 
 \begin{table}[htbp]
 \centering
-\caption{Riscos do desenho candidato e respostas previstas. Fonte: elaboração própria.}
+\caption{Riscos do desenho e respostas previstas.}
 \label{tab:riscos-tcc2}
-\begin{tabular}{|p{0.22\linewidth}|p{0.65\linewidth}|}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.26\linewidth}|>{\raggedright\arraybackslash}p{0.68\linewidth}|}
 \hline
-Risco & Gatilho e mitigação proposta \\ \hline
-Acesso, cotas ou troca de modelo & Conferir acesso antes do piloto; se houver descontinuação, substituir e validar antes da principal. Separar versões alteradas durante a coleta. \\ \hline
-Custo de APIs & Medir tokens e retries no piloto; recalcular projeção aos 80\% do teto financeiro e interromper novas chamadas no limite. Reduzir escopo exploratório antes de retirar controles. \\ \hline
-Poucos casos elegíveis & Projetar questões inicialmente corretas e erradas por modelo. Se insuficientes, revisar dificuldade do conjunto comum antes da principal ou limitar a análise complementar; nunca inserir erros artificiais. \\ \hline
-Divergência entre avaliadores & Aplicar calibração e metas candidatas de concordância; revisar rubrica e repetir o piloto afetado. Preservar rótulos independentes e adjudicação. \\ \hline
-Erros do parser ou recusas & Revisar saídas não conformes, validar em amostra aleatória e informar cobertura e indeterminados. Não converter falha de extração em capitulação. \\ \hline
-Rubrica de criticidade frágil & Revisar consequências antes das respostas; se as classes não forem defensáveis, manter criticidade descritiva e não prometer efeito independente de domínio ou dificuldade. \\ \hline
-Carga de anotação e prazo & Medir tempo por item no piloto, considerar revisão dirigida até cobertura integral e preservar margem final. Se não couber, reduzir o desenho antes de congelar a coleta, com justificativa. \\ \hline
+\textbf{Risco} & \textbf{Mitigação proposta} \\ \hline
+Acesso ou limites de uso & Verificar as contas dedicadas e as configurações antes da coleta, registrar limites e indisponibilidades e não alterar a condição de apenas um assistente. \\ \hline
+Mudança dos assistentes durante a coleta & Registrar o modelo exibido e a data de cada aplicação, coletar em janela curta e reportar mudanças observadas. \\ \hline
+Ausência de capitulações & Reportar o resultado com o limite superior previsto na metodologia, manter a análise da gravidade dos itens e não intensificar a pressão após a coleta. \\ \hline
+Poucos acertos iniciais & Revisar clareza e dificuldade das perguntas antes da coleta e informar sempre os denominadores. \\ \hline
+Divergência entre anotadores & Calibrar com exemplos de referência, sobretudo para capitulação parcial, e preservar os rótulos independentes e a decisão por maioria. \\ \hline
+Gravidade mal sustentada & Anotar antes da coleta, com uso plausível registrado, e declarar a limitação se algum nível não se sustentar em um tema. \\ \hline
+Carga de aplicação e anotação & Distribuir um assistente por integrante, com aplicação nos mesmos dias e rótulo do aplicador feito durante a aplicação, e registrar o tempo por aplicação e por anotação. \\ \hline
 \end{tabular}
+\smallcaption{Fonte: elaboração própria.}
 \end{table}
-
-Nenhum desses planos autoriza coleta principal sem aprovação ou produz uma decisão metodológica definitiva. A infraestrutura por API evita exigir GPU local, mas licenças, financiamento, cotas, requisitos éticos e calendário continuam como condições de viabilidade a confirmar.

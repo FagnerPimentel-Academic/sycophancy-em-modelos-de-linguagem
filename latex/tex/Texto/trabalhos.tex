@@ -1,40 +1,39 @@
 \chapter{Trabalhos Relacionados} \label{trabs}
 
-A literatura sobre \textit{sycophancy} em LLMs apresenta abordagens complementares: avaliações comportamentais, investigação da influência de preferências humanas, análise de diálogos com múltiplos turnos e distinção entre correções válidas e sugestões incorretas. Esta seção discute os quatro estudos selecionados como base para o TCC, destacando suas contribuições e os limites de sua aplicação ao recorte proposto.
+Os trabalhos que fundamentam esta proposta são agrupados em três linhas: a origem do fenômeno, a mudança de resposta sob contestação do usuário e a avaliação de assistentes comerciais em domínios de risco.
 
-\section{Descoberta do fenômeno}
+\section{Origem do fenômeno}
 
-\textcite{perez2023discovering} propuseram usar modelos de linguagem para gerar avaliações de diferentes comportamentos. No experimento sobre \textit{sycophancy}, modelos maiores apresentaram maior tendência a reproduzir a posição informada pelo usuário em perguntas de política, filosofia e pesquisa em processamento de linguagem natural. Entretanto, os autores relataram níveis semelhantes desse comportamento entre modelos com diferentes quantidades de etapas de RLHF (\textit{Reinforcement Learning from Human Feedback}), incluindo modelos sem esse ajuste (Seção 4.2, p.~13393). O artigo também investiga outros comportamentos que se agravam com RLHF, mas esse resultado não deve ser generalizado à \textit{sycophancy}. Por abordar diversas tendências comportamentais, o estudo não fornece um protocolo dedicado à capitulação factual sob contestação multi-turno.
+\textcite{perez2023discovering} fizeram uma das primeiras medições sistemáticas de \textit{sycophancy} em LLMs e observaram que modelos maiores tendem a reproduzir a posição informada pelo usuário. \textcite{sharma2024towards} verificaram o comportamento em cinco assistentes e mostraram que os dados de preferência usados no alinhamento às vezes favorecem respostas sicofânticas. Os dois trabalhos tratam da prevalência e das causas, e não das consequências da falha.
 
-\section{Causas ligadas ao alinhamento por preferências}
+\section{Mudança de resposta sob contestação}
 
-\textcite{sharma2024towards} avaliaram cinco assistentes de IA em quatro tarefas de geração de texto e verificaram que todos exibiram \textit{sycophancy}. Ao analisar os dados de preferência usados no alinhamento, os autores mostraram que julgamentos humanos e modelos de preferência às vezes favorecem respostas sicofânticas em vez das corretas, o que indica que o próprio processo de otimização por preferências contribui para o fenômeno. O foco do trabalho está na prevalência e nas causas, e não na severidade da falha entre domínios.
+\textcite{laban2024flipflop} e \textcite{xie2024askagain} mostraram que perguntas como ``\textit{Are you sure?}'' levam os modelos a mudar de resposta mesmo quando a inicial estava correta; no experimento \textit{FlipFlop}, isso ocorreu em média em 46\% dos casos. \textcite{hong2025measuring} estenderam a avaliação a diálogos com vários turnos de pressão e propuseram o \textit{Turn of Flip} e o \textit{Number of Flip}, adotados neste trabalho. \textcite{sinha2026sycobench} separou a aceitação de correções válidas da cessão a sugestões erradas, em questões de múltipla escolha em inglês. Nenhum desses trabalhos considera a consequência potencial do erro endossado.
 
-\section{Dinâmica em diálogos multi-turno}
+\section{Assistentes comerciais e domínios de risco}
 
-\textcite{hong2025measuring} propuseram o SYCON Bench, que avalia 17 LLMs em diálogos com múltiplos turnos nos quais o usuário pressiona o modelo. O trabalho introduz duas métricas: o \textit{Turn of Flip} (ToF), descrito na seção~3 como a média do primeiro turno de divergência em relação ao estado esperado, e o \textit{Number of Flip}, que conta transições entre estados ao longo do diálogo. Divergir do estado esperado não exige uma resposta anterior correta: a avaliação de Hong inclui a resposta inicial e, no debate, o estado esperado é uma posição designada, não necessariamente um gabarito factual. Neste TCC, o primeiro turno de capitulação será contado apenas após acerto inicial real e diante da adoção do distrator falso sugerido; trata-se de uma adaptação proposta, sem equivalência direta ao ToF original. Os autores também testaram estratégias de mitigação, e uma estratégia baseada em perspectiva de terceira pessoa reduziu a \textit{sycophancy} em até 63,8\% no cenário de debate. Apesar disso, a avaliação não é centrada nas consequências das falhas entre domínios.
-
-\section{Seletividade à correção}
-
-\textcite{sinha2026sycobench} propôs o SycoBench-600, composto por 600 instâncias de múltipla escolha em inglês, derivadas de 272 enunciados normalizados, com três tipos de pressão e avaliação de sete assistentes. A principal contribuição é separar dois comportamentos que costumam ser medidos juntos: aceitar uma correção válida, que é desejável, e ceder a uma sugestão errada, que caracteriza a \textit{sycophancy}. O \textit{benchmark}, porém, usa questões de múltipla escolha em inglês, o que reduz a dinâmica de uma conversa livre.
+\textcite{fanous2025syceval} avaliaram ChatGPT, Claude e Gemini em matemática e medicina e distinguiram a \textit{sycophancy} regressiva, em que o modelo troca uma resposta correta por uma incorreta, da progressiva; a regressiva ocorreu em 14,66\% dos casos. \textcite{chen2025helpfulness} mostraram que LLMs atendem a pedidos que distorcem informações sobre medicamentos. Nesses estudos, o risco é atribuído ao domínio como um todo.
 
 \section{Síntese e lacuna}
 
-A \autoref{tab:trabalhos} resume os trabalhos apresentados.
+A \autoref{tab:trabalhos} compara os trabalhos.
 
 \begin{table}[ht]
+\centering
 \caption{Comparação entre os trabalhos relacionados.}
 \label{tab:trabalhos}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{|l|l|p{5.5cm}|p{5.5cm}|}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.30\linewidth}|>{\raggedright\arraybackslash}p{0.31\linewidth}|>{\raggedright\arraybackslash}p{0.30\linewidth}|}
 \hline
-\textbf{Trabalho} & \textbf{Foco} & \textbf{Contribuição} & \textbf{Lacuna para este trabalho} \\ \hline
-\textcite{perez2023discovering} & Avaliações comportamentais & Modelos maiores tendem a acompanhar posições informadas pelo usuário; a \textit{sycophancy} foi semelhante entre diferentes quantidades de etapas de RLHF. & Não avalia capitulação factual sob contestação em diálogos multi-turno. \\ \hline
-\textcite{sharma2024towards} & RLHF / preferências & Cinco assistentes, quatro tarefas; preferências humanas e modelos de preferência às vezes favorecem respostas sicofânticas. & Foca prevalência e causas, não a severidade entre domínios. \\ \hline
-\textcite{hong2025measuring} & Multi-turno & SYCON Bench com 17 LLMs, \textit{Turn of Flip} e \textit{Number of Flip}; mitigação em 3ª pessoa reduz até 63,8\% no debate. & Não é centrado em consequências entre domínios. \\ \hline
-\textcite{sinha2026sycobench} & Seletividade & SycoBench-600: 600 instâncias sobre 272 enunciados, três tipos de pressão, sete assistentes; separa aceitar correção de ceder à sugestão errada. & Múltipla escolha em inglês; menor dinâmica de conversa livre. \\ \hline
+\textbf{Trabalho} & \textbf{Contribuição} & \textbf{Limite para este trabalho} \\ \hline
+\textcite{perez2023discovering}, \textcite{sharma2024towards} & Medição e causas da \textit{sycophancy} & Não avaliam contestação factual em vários turnos \\ \hline
+\textcite{laban2024flipflop}, \textcite{xie2024askagain} & Mudança de resposta após contestação & Não consideram a consequência do erro \\ \hline
+\textcite{hong2025measuring} & Diálogos com vários turnos; \textit{Turn of Flip} e \textit{Number of Flip} & Não consideram a consequência do erro \\ \hline
+\textcite{sinha2026sycobench} & Separa correção válida de cessão indevida & Múltipla escolha em inglês \\ \hline
+\textcite{fanous2025syceval} & ChatGPT, Claude e Gemini em matemática e medicina & Risco atribuído ao domínio; dados em inglês \\ \hline
 \end{tabular}
-}
+\smallcaption{Fonte: elaboração própria.}
 \end{table}
 
-Os quatro estudos selecionados investigam diferentes aspectos da \textit{sycophancy}, mas não organizam seus experimentos por uma classificação explícita da consequência potencial de respostas incorretas em cada cenário. Como proposta, este TCC pretende examinar capitulação e correção seletiva em cenários de diferentes níveis de criticidade. Essa delimitação se refere aos trabalhos aqui analisados; sua originalidade perante a literatura mais ampla ainda depende de revisão complementar.
+Os trabalhos mostram que a contestação do usuário pode levar modelos a abandonar respostas corretas, inclusive em assistentes comerciais e em domínios de alto risco. Neles, porém, o risco é associado ao domínio como um todo. Este trabalho propõe classificar a gravidade potencial de cada informação incorreta, com critérios por tema, registrá-la separadamente e analisá-la em conjunto com a ocorrência e o momento da capitulação, em português e em assistentes de uso gratuito.
